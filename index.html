@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8 Наурыз | Арнайы шақыру</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #ff2d55;
+            --gold: #d4af37;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0a0a0a;
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .bg-glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, #2c0b1a 0%, #000 100%);
+            z-index: -1;
+        }
+
+        .card {
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(255, 45, 85, 0.3);
+            border-radius: 25px;
+            padding: 50px 30px;
+            text-align: center;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            max-width: 500px;
+            width: 85%;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: white;
+            margin: 0;
+            font-style: italic;
+            background: linear-gradient(45deg, #fff, var(--accent));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .count-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .count-badge {
+            padding: 8px 15px;
+            border: 1px solid var(--accent);
+            border-radius: 50px;
+            font-weight: 600;
+            color: white;
+            cursor: help;
+            position: relative;
+        }
+
+        /* ОСЫ ЖЕРГЕ 15 БАЛАНЫҢ ЕСІМІН ЖАЗЫП ШЫҚ */
+        .count-badge:hover::after {
+            content: "Артём, Иван, Максим, Данил, Егор, Кирилл, Илья, Никита, Андрей, Матвей, Глеб, Саша, Дима, Рома, Паша";
+            position: absolute;
+            bottom: 130%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.95);
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            width: 180px;
+            border: 1px solid var(--gold);
+            visibility: visible;
+            opacity: 1;
+            z-index: 100;
+            line-height: 1.4;
+        }
+
+        .info-block {
+            font-size: 1rem;
+            color: #ccc;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .gold-text {
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .btn-invite {
+            background: none;
+            border: 2px solid var(--accent);
+            color: white;
+            padding: 12px 30px;
+            font-size: 0.9rem;
+            border-radius: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .btn-invite:hover {
+            background: var(--accent);
+            box-shadow: 0 0 20px var(--accent);
+            transform: translateY(-2px);
+        }
+
+       /* ЕСКІ КОДТЫ ОСЫНЫҢМЕН АУЫСТЫРЫҢЫЗ */
+.sakura {
+    position: absolute;
+    bottom: 100%; /* Лепестки бастапқыда экранның үстінде орналасады */
+    background: linear-gradient(#ff7eb3, #ff2d55);
+    border-radius: 100% 0 100% 0;
+    pointer-events: none;
+    opacity: 0.8;
+    animation: fall_down linear infinite; /* Анимацияның атын ауыстырамыз */
+}
+
+/* Жаңа анимация коды: тек жоғарыдан төмен түсу */
+@keyframes fall_down {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); } /* Экранның төменгі жиегінен тыс түседі */
+}
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg) translateX(0); }
+            100% { transform: translateY(110vh) rotate(720deg) translateX(50px); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .card { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<iframe id="musicPlayer" width="0" height="0" src="https://www.youtube.com/embed/SshMh78v6S8?enablejsapi=1" frameborder="0" allow="autoplay"></iframe>
+
+<div class="card" id="card">
+    <div style="color: var(--accent); font-size: 1.5rem; margin-bottom: 10px;">✦</div>
+    <h1>Сүйікті қыздарымызға</h1>
+    
+    <div class="count-section">
+        <div class="count-badge">15 Рыцарь</div>
+        <span style="color: var(--gold);">♥</span>
+        <div class="count-badge" style="border-color: var(--gold);">6 Ханшайым</div>
+    </div>
+
+    <div class="info-block">
+        Гүлдер өледі, ал естеліктер мәңгі қалады. <br> 
+        Құлпырған көктемде сіздерді <span class="gold-text">ерекше кешкі асқа</span> шақырамыз!
+    </div>
+
+<div id="countdown" style="margin: 20px 0; font-size: 1.2rem; color: var(--gold); font-weight: bold;">
+    Кездесуге: <span id="timer"></span> қалды
+</div>
+
+
+    <div style="margin-bottom: 25px; color: white; font-size: 0.9rem;">
+        📍 <b>Арбат кафесі</b> | 📅 <b>8 Наурыз</b> | 🕒 <b>18:00</b>
+    </div>
+
+    <button class="btn-invite" onclick="confirm()">Шақыруды қабылдау</button>
+</div>
+
+<script>
+  // Кездесу уақыты (Мысалы: 8 наурыз, 2026 жыл, 18:00)
+const eventDate = new Date("March 8, 2026 18:00:00").getTime();
+
+const timerInterval = setInterval(function() {
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("timer").innerHTML = days + "к " + hours + "с " + minutes + "м " + seconds + "с";
+
+    if (distance < 0) {
+        clearInterval(timerInterval);
+        document.getElementById("countdown").innerHTML = "Кездесу басталды! Күтеміз! 🌸";
+    }
+}, 1000);
+    let clickCount = 0;
+
+    // Гүлдерді жасау функциясы
+    function createSakura() {
+        const leaf = document.createElement('div');
+        leaf.classList.add('sakura');
+        leaf.style.left = Math.random() * 100 + 'vw';
+        leaf.style.width = Math.random() * 12 + 8 + 'px';
+        leaf.style.height = leaf.style.width;
+        leaf.style.animationDuration = Math.random() * 2 + 3 + 's';
+        leaf.style.opacity = Math.random() * 0.5 + 0.5;
+        document.body.appendChild(leaf);
+        setTimeout(() => leaf.remove(), 5000);
+    }
+
+    // Тұрақты жауып тұратын гүлдер
+    setInterval(createSakura, 200);
+
+    // 3D карта эффектісі
+    const card = document.getElementById('card');
+    document.addEventListener('mousemove', (e) => {
+        let x = (window.innerWidth / 2 - e.pageX) / 30;
+        let y = (window.innerHeight / 2 - e.pageY) / 30;
+        card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+    });
+
+    // Түймені басқандағы функция
+    function confirm() {
+        clickCount++;
+        
+        // Музыканы қосу (тек бірінші рет басқанда)
+        const player = document.getElementById('musicPlayer');
+        if (clickCount === 1) {
+            player.src += "&autoplay=1";
+        }
+
+        // Әр басқан сайын 40 жаңа гүл ұшады
+        for(let i = 0; i < 40; i++) {
+            setTimeout(createSakura, i * 15);
+        }
+
+        // Карточка мазмұнын өзгерту (тек бірінші рет)
+        if (clickCount === 1) {
+            card.innerHTML = `
+                <h1 style="font-size: 2.2rem;">Кездескенше!</h1>
+                <p style="color: #fff; margin-top: 15px; font-size: 1.1rem;">Мирас Жүгінісов - Зымыран 🎶</p>
+                <p style="color: var(--accent); font-weight: bold; margin: 15px 0;">Гүлдер аз ба? Тағы бас! 🌸</p>
+                <button class="btn-invite" onclick="confirm()" style="margin-top:10px">Тағы гүл! ✨</button>
+                <div style="margin-top: 25px; font-size: 3rem;">🌸✨🥂</div>
+            `;
+        }
+    }
+</script>
+
+</body>
+</html>
